@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error-container": "#ffdad6",
+            "surface-tint": "#5e5e5e",
+            "on-surface-variant": "#474747",
+            "inverse-primary": "#c6c6c6",
+            "error": "#ba1a1a",
+            "outline-variant": "#c6c6c6",
+            "on-tertiary-container": "#ffffff",
+            "tertiary-fixed-dim": "#474747",
+            "outline": "#777777",
+            "on-primary": "#e2e2e2",
+            "background": "#f9f9f9",
+            "on-tertiary": "#e2e2e2",
+            "tertiary": "#3b3b3b",
+            "secondary": "#5e5e5e",
+            "on-error": "#ffffff",
+            "primary-fixed": "#5e5e5e",
+            "surface-container": "#eeeeee",
+            "surface-container-low": "#f3f3f4",
+            "secondary-fixed": "#c6c6c6",
+            "primary-container": "#3b3b3b",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-high": "#e8e8e8",
+            "on-primary-fixed-variant": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#d4d4d4",
+            "on-secondary-container": "#1b1b1b",
+            "on-primary-container": "#ffffff",
+            "on-tertiary-fixed": "#ffffff",
+            "inverse-surface": "#2f3131",
+            "primary-fixed-dim": "#474747",
+            "surface": "#f9f9f9",
+            "secondary-fixed-dim": "#ababab",
+            "on-secondary-fixed-variant": "#3b3b3b",
+            "surface-bright": "#f9f9f9",
+            "on-surface": "#1a1c1c",
+            "on-secondary": "#ffffff",
+            "on-background": "#1a1c1c",
+            "inverse-on-surface": "#f0f1f1",
+            "tertiary-fixed": "#5e5e5e",
+            "on-primary-fixed": "#ffffff",
+            "surface-variant": "#e2e2e2",
+            "on-secondary-fixed": "#1b1b1b",
+            "primary": "#000000",
+            "surface-dim": "#dadada",
+            "on-error-container": "#410002",
+            "tertiary-container": "#747474",
+            "on-tertiary-fixed-variant": "#e2e2e2"
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+    }
+
+    .tonal-shift {
+      transition: background-color 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9f9f9;
+      color: #1a1c1c;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-bottom-color: #000000 !important;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary">
+  <!-- TopNavBar -->
+  <nav class="fixed top-0 w-full z-50 bg-white shadow-sm">
+    <div class="flex justify-between items-center px-8 py-6 max-w-[1440px] mx-auto relative">
+      <div class="text-xl font-bold tracking-tighter text-black font-headline">
+        ANDI RIFQI AUNUR RAHMAN
+      </div>
+      <div class="hidden md:flex gap-12 font-mono uppercase tracking-widest text-xs">
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../student_programmer_portfolio_home/code.html">Home</a>
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../student_programmer_portfolio_home/code.html#education">Education</a>
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../portfolio_with_concept_4_logo/code.html">Full Experience</a>
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../student_programmer_portfolio_home/code.html#skills">Skills</a>
+      </div>
+      <a href="#"
+        class="bg-black text-white px-6 py-2 font-mono uppercase tracking-widest text-xs hover:bg-black/80 transition-all active:scale-95 text-center">
+        Connect
+      </a>
+      <div class="bg-black h-[1px] w-full absolute bottom-0 left-0"></div>
+    </div>
+  </nav>
+  <main class="max-w-[1440px] mx-auto px-8 py-20">
+    <!-- Hero Section -->
+    <section class="mb-32">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-8">
+          <span class="font-label text-[0.75rem] uppercase tracking-[0.2em] text-outline mb-4 block">AVAILABLE FOR
+            DEPLOYMENT</span>
+          <h1
+            class="text-[clamp(3rem,10vw,7rem)] font-headline font-bold leading-[0.9] tracking-tighter uppercase text-primary">
+            INITIATE<br />PROTOCOL
+          </h1>
+        </div>
+        <div class="md:col-span-4 flex items-end justify-end">
+          <div class="bg-surface-container p-8 w-full">
+            <p class="font-body text-on-surface-variant leading-relaxed mb-6">
+              Bridge the gap between digital vision and physical hardware. Whether it's high-precision IoT or editorial
+              web architecture, let's build the framework.
+            </p>
+            <div class="flex items-center gap-2 group cursor-pointer">
+              <span class="font-label text-[0.75rem] font-bold uppercase tracking-widest border-b border-primary">SCROLL
+                TO FORM</span>
+              <span
+                class="material-symbols-outlined group-hover:translate-y-1 transition-transform">arrow_downward</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Form & Channels Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+      <!-- Contact Form -->
+      <div class="lg:col-span-7">
+        <form action="#" class="space-y-16">
+          <div class="group relative">
+            <label
+              class="font-label text-[0.75rem] uppercase tracking-widest text-outline block mb-2 transition-colors group-focus-within:text-primary">01
+              // IDENTITY</label>
+            <input
+              class="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b border-outline-variant py-4 px-0 font-headline text-xl focus:ring-0 placeholder:text-surface-container-highest"
+              placeholder="NAME / ORGANISATION" type="text" />
+          </div>
+          <div class="group relative">
+            <label
+              class="font-label text-[0.75rem] uppercase tracking-widest text-outline block mb-2 transition-colors group-focus-within:text-primary">02
+              // SECURE EMAIL</label>
+            <input
+              class="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b border-outline-variant py-4 px-0 font-headline text-xl focus:ring-0 placeholder:text-surface-container-highest"
+              placeholder="YOUR@DOMAIN.COM" type="email" />
+          </div>
+          <div class="group relative">
+            <label
+              class="font-label text-[0.75rem] uppercase tracking-widest text-outline block mb-2 transition-colors group-focus-within:text-primary">03
+              // INTEL / MESSAGE</label>
+            <textarea
+              class="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b border-outline-variant py-4 px-0 font-headline text-xl focus:ring-0 placeholder:text-surface-container-highest resize-none"
+              placeholder="DESCRIBE THE ARCHITECTURE OF YOUR PROJECT..." rows="4"></textarea>
+          </div>
+          <button
+            class="w-full md:w-auto px-16 py-6 bg-primary text-on-primary font-headline font-bold uppercase tracking-widest hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-4"
+            type="submit">
+            TRANSMIT
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+          </button>
+        </form>
+      </div>
+      <!-- Direct Channels -->
+      <div class="lg:col-span-5 space-y-12">
+        <div>
+          <h2 class="font-headline text-2xl font-bold uppercase mb-8 border-b-4 border-primary inline-block">DIRECT
+            CHANNELS</h2>
+          <ul class="space-y-4">
+            <li>
+              <a class="group flex items-center justify-between py-6 border-b border-surface-container hover:bg-surface-container-low px-4 transition-all"
+                href="#">
+                <div class="flex items-center gap-6">
+                  <span class="font-label text-outline group-hover:text-primary transition-colors">001</span>
+                  <span
+                    class="font-headline text-xl font-bold uppercase group-hover:translate-x-2 transition-transform">GITHUB</span>
+                </div>
+                <span
+                  class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+              </a>
+            </li>
+            <li>
+              <a class="group flex items-center justify-between py-6 border-b border-surface-container hover:bg-surface-container-low px-4 transition-all"
+                href="#">
+                <div class="flex items-center gap-6">
+                  <span class="font-label text-outline group-hover:text-primary transition-colors">002</span>
+                  <span
+                    class="font-headline text-xl font-bold uppercase group-hover:translate-x-2 transition-transform">LINKEDIN</span>
+                </div>
+                <span
+                  class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+              </a>
+            </li>
+            <li>
+              <a class="group flex items-center justify-between py-6 border-b border-surface-container hover:bg-surface-container-low px-4 transition-all"
+                href="#">
+                <div class="flex items-center gap-6">
+                  <span class="font-label text-outline group-hover:text-primary transition-colors">003</span>
+                  <span
+                    class="font-headline text-xl font-bold uppercase group-hover:translate-x-2 transition-transform">TWITTER
+                    / X</span>
+                </div>
+                <span
+                  class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+              </a>
+            </li>
+            <li>
+              <a class="group flex items-center justify-between py-6 border-b border-surface-container hover:bg-surface-container-low px-4 transition-all"
+                href="#">
+                <div class="flex items-center gap-6">
+                  <span class="font-label text-outline group-hover:text-primary transition-colors">004</span>
+                  <span
+                    class="font-headline text-xl font-bold uppercase group-hover:translate-x-2 transition-transform">E-MAIL</span>
+                </div>
+                <span
+                  class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">north_east</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <!-- Office / Visual -->
+        <div class="relative aspect-square overflow-hidden bg-surface-container">
+          <img
+            alt="Close-up of high-end server hardware with green and white LED indicators in a dark, structured environment"
+            class="w-full h-full object-cover grayscale opacity-80 mix-blend-multiply"
+            data-alt="Close-up of high-end server hardware with green and white LED indicators in a dark, structured environment"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN2gYpaKoxfDIcbkaSoXqKjQiUc1lM_S9FQzGuzsPGnqiM3S9UnQeOxajCenTVe3Ztjha55Kjmj-b7cSpluVKIT_reZxPPlO7_PbN3Vg7KhoNXsBtQ9Pb7zQvEYLpeWPeC03nAiLzUK-MyVIk_-1SgseiI782dAfIQ5vwIxDNALr8XSqnkgrH7U58snt-rSpvlCcxw80dNLAgVbwCB-lu5ka5e8j8TmANcJE7Y_U4nbr9_APDhkueuuVwdtDvYpejcbi1I9VKv8Gpx" />
+          <div
+            class="absolute bottom-0 left-0 bg-primary text-on-primary p-6 font-headline font-bold uppercase tracking-widest">
+            LOCATION: 127.0.0.1
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-[#f9f9f9] dark:bg-[#1a1c1c] border-none mt-20 tonal-shift bg-[#eeeeee] dark:bg-[#2f3131]">
+    <div class="flex flex-col md:flex-row justify-between items-center max-w-[1440px] mx-auto gap-8 w-full py-20 px-8">
+      <div
+        class="font-['Space_Grotesk'] text-[12px] tracking-[0.1em] uppercase text-black dark:text-[#f9f9f9] opacity-100">
+        © 2024 THE DIGITAL ARCHITECT. BUILT FOR PRECISION.
+      </div>
+      <div class="flex gap-10">
+        <a class="font-['Space_Grotesk'] text-[12px] tracking-[0.1em] uppercase text-[#474747] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors"
+          href="#">GITHUB</a>
+        <a class="font-['Space_Grotesk'] text-[12px] tracking-[0.1em] uppercase text-[#474747] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors"
+          href="#">LINKEDIN</a>
+        <a class="font-['Space_Grotesk'] text-[12px] tracking-[0.1em] uppercase text-[#474747] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors"
+          href="#">SOURCE</a>
+      </div>
+      <div class="font-label text-[10px] text-outline tracking-widest uppercase">
+        LATENCY: 14MS // STATUS: ONLINE
+      </div>
+    </div>
+  </footer>
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav
+    class="fixed bottom-0 left-0 w-full flex justify-around items-stretch h-16 md:hidden bg-[#f9f9f9]/90 dark:bg-[#1a1c1c]/90 backdrop-blur-xl z-50 shadow-[0_-20px_40px_rgba(26,28,28,0.04)]">
+    <a class="flex flex-col items-center justify-center text-[#474747] dark:text-[#c6c6c6] p-4 h-full active:scale-95 transition-transform"
+      href="#">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest mt-1">WORK</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#474747] dark:text-[#c6c6c6] p-4 h-full active:scale-95 transition-transform"
+      href="#">
+      <span class="material-symbols-outlined">biotech</span>
+      <span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest mt-1">LAB</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#474747] dark:text-[#c6c6c6] p-4 h-full active:scale-95 transition-transform"
+      href="#">
+      <span class="material-symbols-outlined">layers</span>
+      <span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest mt-1">STACK</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-black dark:bg-white text-white dark:text-black p-4 h-full active:scale-95 transition-transform"
+      href="#">
+      <span class="material-symbols-outlined">mail</span>
+      <span class="font-['Space_Grotesk'] text-[10px] font-bold uppercase tracking-widest mt-1">CONTACT</span>
+    </a>
+  </nav>
+</body>
+
+</html>

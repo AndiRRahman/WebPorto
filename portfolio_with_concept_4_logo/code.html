@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-tint": "#5e5e5e",
+            "on-secondary-fixed-variant": "#3b3b3b",
+            "tertiary-fixed": "#5e5e5e",
+            "surface-container-high": "#e8e8e8",
+            "error": "#ba1a1a",
+            "on-surface": "#1a1c1c",
+            "on-primary-fixed-variant": "#e2e2e2",
+            "inverse-surface": "#2f3131",
+            "on-primary-fixed": "#ffffff",
+            "secondary-fixed-dim": "#ababab",
+            "on-tertiary-fixed-variant": "#e2e2e2",
+            "surface-container-low": "#f3f3f4",
+            "surface-variant": "#e2e2e2",
+            "on-secondary-fixed": "#1b1b1b",
+            "primary-fixed": "#5e5e5e",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "on-error-container": "#410002",
+            "on-secondary-container": "#1b1b1b",
+            "primary-container": "#3b3b3b",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "background": "#ffffff",
+            "outline-variant": "#c6c6c6",
+            "primary": "#000000",
+            "on-surface-variant": "#474747",
+            "on-tertiary": "#e2e2e2",
+            "on-primary": "#e2e2e2",
+            "surface": "#ffffff",
+            "secondary": "#5e5e5e",
+            "surface-container": "#eeeeee",
+            "inverse-on-surface": "#f0f1f1",
+            "secondary-fixed": "#c6c6c6",
+            "surface-dim": "#dadada",
+            "on-tertiary-fixed": "#ffffff",
+            "outline": "#777777",
+            "on-background": "#1a1c1c",
+            "secondary-container": "#d4d4d4",
+            "tertiary": "#3b3b3b",
+            "on-tertiary-container": "#ffffff",
+            "tertiary-fixed-dim": "#474747",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#474747",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#c6c6c6",
+            "surface-container-highest": "#e2e2e2",
+            "tertiary-container": "#747474"
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .text-recession {
+      color: #474747;
+    }
+
+    .sharp-edge {
+      border-radius: 0px !important;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="font-body selection:bg-primary selection:text-on-primary">
+  <!-- TopNavBar -->
+  <nav class="fixed top-0 w-full z-50 bg-white shadow-sm">
+    <div class="flex justify-between items-center px-8 py-6 max-w-[1440px] mx-auto relative">
+      <div class="text-xl font-bold tracking-tighter text-black font-headline">
+        ANDI RIFQI AUNUR RAHMAN
+      </div>
+      <div class="hidden md:flex gap-12 font-mono uppercase tracking-widest text-xs">
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../student_programmer_portfolio_home/code.html">Home</a>
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../student_programmer_portfolio_home/code.html#education">Education</a>
+        <a class="text-black font-black border-b-2 border-black pb-1" href="#experience">Full Experience</a>
+        <a class="text-black/60 hover:text-black transition-colors"
+          href="../student_programmer_portfolio_home/code.html#skills">Skills</a>
+      </div>
+      <a href="../contact_page/code.html"
+        class="bg-black text-white px-6 py-2 font-mono uppercase tracking-widest text-xs hover:bg-black/80 transition-all active:scale-95 text-center">
+        Connect
+      </a>
+      <div class="bg-black h-[1px] w-full absolute bottom-0 left-0"></div>
+    </div>
+  </nav>
+  <main class="pt-32">
+    <!-- Hero Section -->
+    <section class="px-8 py-20 md:py-40 max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-8">
+        <p class="font-label text-xs uppercase tracking-[0.2em] text-outline mb-6">Digital Architect / v2.0</p>
+        <h1 class="font-headline text-6xl md:text-[8rem] leading-[0.9] font-bold tracking-tighter text-primary mb-12">
+          WEB &amp; IOT<br />ARCHITECT
+        </h1>
+        <p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-2xl mb-12 leading-relaxed">
+          Engineering high-performance digital ecosystems where software meets hardware. Specialized in bridging the gap
+          between clinical code and physical environments.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button
+            class="bg-primary text-on-primary px-10 py-5 font-headline uppercase tracking-widest text-sm sharp-edge hover:bg-primary-container transition-colors">
+            Explore Systems
+          </button>
+          <button
+            class="bg-surface-container-high text-primary px-10 py-5 font-headline uppercase tracking-widest text-sm sharp-edge hover:bg-secondary-container transition-colors">
+            View Schema
+          </button>
+        </div>
+      </div>
+      <div class="md:col-span-4 hidden md:flex flex-col justify-end items-end space-y-4">
+        <div class="w-full aspect-[3/4] bg-surface-container relative overflow-hidden">
+          <img alt="Monochrome circuit board" class="object-cover w-full h-full grayscale opacity-80 mix-blend-multiply"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1e63Tk67iGo1FGphr23-E8kiKfaCINrvBQes_U7b_lDJaOjBVD-RsjSU1f7YMDYo-AwlEFpSJb5XiucLU0i4mlUjvkxDPoJj1sBktYvETzmcpuAb9PygHTU_Eyn7aw3Yrr4-Ka16bSUeZ8hFUlujPmDRYxJFRBcHY8STFI0D4kNIqo411KvnSwBR3vMI-lg49RsMAKSAwtlONrnMzQljIvZoEY4rC703p7s5SmrYw3t4sa94JlwWLI5ByZWq0lEqhbDhH2imFFW95" />
+          <div
+            class="absolute bottom-4 left-4 font-label text-[10px] tracking-widest text-primary uppercase bg-white/80 p-2 backdrop-blur-sm">
+            System_Node_01
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Experience Section -->
+    <section class="px-8 py-32 bg-white border-t border-black" id="experience">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+          <div>
+            <span class="font-label text-xs uppercase tracking-[0.2em] text-outline">System Log</span>
+            <h2 class="font-headline text-5xl md:text-7xl font-bold tracking-tighter text-primary mt-4 uppercase">
+              Experience</h2>
+          </div>
+          <div
+            class="font-label text-[10px] tracking-widest text-on-surface-variant max-w-xs text-right hidden md:block">
+            VISUAL CATALOG OF TECHNICAL DEPLOYMENTS ACROSS WEB AND EMBEDDED ENVIRONMENTS.
+          </div>
+        </div>
+
+        <!-- Certifications Subsection -->
+        <div class="mt-32">
+          <div class="flex items-center gap-8 mb-16">
+            <h3 class="font-headline text-3xl font-bold uppercase tracking-tighter">Certifications</h3>
+            <div class="h-[1px] flex-grow bg-black"></div>
+            <span class="font-label text-[10px] tracking-widest text-outline uppercase">VALID_CREDENTIALS</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"><!-- Certification 1 -->
+            <div class="group cursor-pointer">
+              <div class="aspect-[16/10] overflow-hidden bg-surface-container mb-6 border border-black/5">
+                <img alt="AWS Certification Image"
+                  class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm9eC_Vp90_e_V8L7vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_v" />
+              </div>
+              <h4 class="font-headline text-xl font-bold uppercase mb-2">AWS Solutions Architect</h4>
+              <p class="font-label text-[10px] tracking-widest text-on-surface-variant opacity-60 uppercase">ID:
+                AWS-CERT-8829</p>
+            </div>
+            <!-- Certification 2 -->
+            <div class="group cursor-pointer">
+              <div class="aspect-[16/10] overflow-hidden bg-surface-container mb-6 border border-black/5">
+                <img alt="IoT Certification Image"
+                  class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm9eC_Vp90_e_V8L7vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_v" />
+              </div>
+              <h4 class="font-headline text-xl font-bold uppercase mb-2">Certified IoT Professional</h4>
+              <p class="font-label text-[10px] tracking-widest text-on-surface-variant opacity-60 uppercase">ID:
+                IOT-INST-4421</p>
+            </div>
+            <!-- Certification 3 -->
+            <div class="group cursor-pointer">
+              <div class="aspect-[16/10] overflow-hidden bg-surface-container mb-6 border border-black/5">
+                <img alt="Full Stack Certification Image"
+                  class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-105"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm9eC_Vp90_e_V8L7vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_vU_T_w_o1_G_v" />
+              </div>
+              <h4 class="font-headline text-xl font-bold uppercase mb-2">Full Stack Certification</h4>
+              <p class="font-label text-[10px] tracking-widest text-on-surface-variant opacity-60 uppercase">ID:
+                FS-WEB-9902</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="px-8 py-40 bg-white border-t border-black">
+      <div class="max-w-[1440px] mx-auto text-center">
+        <span class="font-label text-xs uppercase tracking-[0.4em] text-outline block mb-8">Initiate Protocol</span>
+        <h2 class="font-headline text-5xl md:text-8xl font-bold tracking-tighter text-primary mb-16">START A PROJECT
+        </h2>
+        <div class="max-w-2xl mx-auto">
+          <form class="space-y-12">
+            <div class="relative group">
+              <input
+                class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-4 font-headline uppercase tracking-widest text-sm focus:ring-0 focus:border-primary transition-all placeholder:text-outline/50"
+                placeholder="IDENTITY / NAME" type="text" />
+            </div>
+            <div class="relative group">
+              <input
+                class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-4 font-headline uppercase tracking-widest text-sm focus:ring-0 focus:border-primary transition-all placeholder:text-outline/50"
+                placeholder="COMM_CHANNEL / EMAIL" type="email" />
+            </div>
+            <div class="relative group">
+              <textarea
+                class="w-full bg-transparent border-0 border-b-2 border-outline-variant py-4 font-headline uppercase tracking-widest text-sm focus:ring-0 focus:border-primary transition-all placeholder:text-outline/50"
+                placeholder="SYSTEM_REQUIREMENTS / MESSAGE" rows="4"></textarea>
+            </div>
+            <button
+              class="w-full bg-primary text-on-primary py-6 font-headline uppercase tracking-widest text-lg hover:bg-primary-container transition-all active:scale-[0.98]">
+              Transmit Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="pt-20 pb-10 bg-white border-t border-black">
+    <div class="flex flex-col md:flex-row justify-between items-center px-8 gap-8 max-w-[1440px] mx-auto">
+      <div class="font-['Inter'] text-[12px] uppercase tracking-[0.1rem] text-[#474747]">
+        © 2024 DIGITAL ARCHITECT. ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex gap-10">
+        <a class="font-['Inter'] text-[12px] uppercase tracking-[0.1rem] text-[#474747] hover:text-black transition-colors underline underline-offset-4"
+          href="#">GitHub</a>
+        <a class="font-['Inter'] text-[12px] uppercase tracking-[0.1rem] text-[#474747] hover:text-black transition-colors underline underline-offset-4"
+          href="#">LinkedIn</a>
+        <a class="font-['Inter'] text-[12px] uppercase tracking-[0.1rem] text-[#474747] hover:text-black transition-colors underline underline-offset-4"
+          href="#">Twitter</a>
+        <a class="font-['Inter'] text-[12px] uppercase tracking-[0.1rem] text-[#474747] hover:text-black transition-colors underline underline-offset-4"
+          href="#">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,250 @@
+/* Admin Dashboard Styles */
+.admin-container {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f9fa;
+    font-family: 'Inter', sans-serif;
+}
+
+.admin-sidebar {
+    width: 280px;
+    background: #000;
+    color: #fff;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    margin-bottom: 60px;
+    padding: 0 20px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+}
+
+.nav-item {
+    display: block;
+    padding: 15px 20px;
+    color: #999;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin-bottom: 5px;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: #fff;
+    background: #1a1a1a;
+}
+
+.sidebar-footer {
+    padding: 20px;
+}
+
+.btn-logout {
+    font-size: 10px;
+    color: #ff4d4d;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.admin-main {
+    flex-grow: 1;
+    padding: 60px 80px;
+    overflow-y: auto;
+}
+
+.admin-header {
+    margin-bottom: 50px;
+}
+
+.admin-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 40px;
+    border: 1px solid #eee;
+}
+
+.stat-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #000;
+}
+
+.admin-section {
+    margin-bottom: 60px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.btn-add {
+    background: #000;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.admin-table {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #eee;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #999;
+}
+
+.admin-table td {
+    font-size: 13px;
+    color: #333;
+}
+
+.action-links {
+    display: flex;
+    gap: 15px;
+}
+
+.action-link {
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.link-edit { color: #1a4cd2; }
+.link-delete { color: #ff4d4d; }
+.btn-delete { background: none; border: none; padding: 0; cursor: pointer; }
+
+/* Admin Form Styles */
+.admin-form-container {
+    max-width: 600px;
+    background: #fff;
+    padding: 40px;
+    border: 1px solid #eee;
+}
+
+.form-actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+}
+
+.btn-submit {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #f5f5f5;
+    color: #666;
+    padding: 12px 30px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.alert-success {
+    background: #e6ffed;
+    color: #1a7f37;
+    padding: 15px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    border: 1px solid #1a7f3733;
+}
+
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-container {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+    .admin-main {
+        padding: 40px 20px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

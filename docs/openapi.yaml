@@ -1,0 +1,378 @@
+openapi: 3.1.0
+info:
+  title: WebPorto (Architect.Logic) REST API
+  version: 1.0.0
+  description: >-
+    REST API untuk portofolio WebPorto dengan skema database ternormalisasi 3NF,
+    autentikasi Bearer Token (SHA-256), endpoint baca publik, dan manajemen konten admin.
+servers:
+  - url: http://127.0.0.1:8000/api/v1
+    description: Local development server
+
+tags:
+  - name: Auth
+  - name: Public Portfolio
+  - name: Admin
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login admin dan terbitkan Bearer token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                device_name: { type: string, nullable: true }
+      responses:
+        '200':
+          description: Login berhasil
+        '401':
+          description: Kredensial tidak valid
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '422':
+          description: Validasi gagal
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Profil user terautentikasi
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: OK }
+        '401': { description: Unauthenticated }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Cabut token Bearer aktif
+      security: [{ BearerAuth: [] }]
+      responses:
+        '204': { description: Token dicabut }
+        '401': { description: Unauthenticated }
+
+  /portfolio/summary:
+    get:
+      tags: [Public Portfolio]
+      summary: Ringkasan statistik, profil publik, dan 3 project unggulan
+      responses:
+        '200': { description: OK }
+
+  /profile:
+    get:
+      tags: [Public Portfolio]
+      summary: Profil publik & grafik kontribusi GitHub (tanpa token rahasia)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Profile' }
+
+  /experients:
+    get:
+      tags: [Public Portfolio]
+      summary: Daftar project terpaginasi dengan filter kategori, tag, dan pencarian
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: tag
+          in: query
+          schema: { type: string }
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [latest, oldest] }
+        - name: per_page
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 12 }
+      responses:
+        '200': { description: Daftar project terpaginasi }
+
+  /experients/{experient}:
+    get:
+      tags: [Public Portfolio]
+      summary: Detail lengkap satu project termasuk tags, all_links, dan layout_data
+      parameters:
+        - name: experient
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Experient' }
+        '404': { description: Not Found }
+
+  /certificates:
+    get:
+      tags: [Public Portfolio]
+      summary: Daftar sertifikat terpaginasi
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: per_page
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 12 }
+      responses:
+        '200': { description: OK }
+
+  /skills:
+    get:
+      tags: [Public Portfolio]
+      summary: Daftar skill (flat atau dikelompokkan per kategori)
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: grouped
+          in: query
+          schema: { type: boolean }
+      responses:
+        '200': { description: OK }
+
+  /admin/experients:
+    post:
+      tags: [Admin]
+      summary: Tambah project baru
+      security: [{ BearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExperientInput' }
+      responses:
+        '201': { description: Created }
+        '401': { description: Unauthenticated }
+        '422': { description: Validation Error }
+
+  /admin/experients/{experient}:
+    put:
+      tags: [Admin]
+      summary: Perbarui project
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: experient
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExperientInput' }
+      responses:
+        '200': { description: Updated }
+        '401': { description: Unauthenticated }
+        '404': { description: Not Found }
+        '422': { description: Validation Error }
+    delete:
+      tags: [Admin]
+      summary: Hapus project
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: experient
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Deleted }
+        '401': { description: Unauthenticated }
+        '404': { description: Not Found }
+
+  /admin/experients/{experient}/detail:
+    put:
+      tags: [Admin]
+      summary: Simpan layout blok studi kasus (experient_blocks)
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: experient
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Updated }
+        '401': { description: Unauthenticated }
+        '422': { description: Validation Error }
+
+  /admin/certificates:
+    post:
+      tags: [Admin]
+      summary: Tambah sertifikat baru
+      security: [{ BearerAuth: [] }]
+      responses:
+        '201': { description: Created }
+        '401': { description: Unauthenticated }
+        '422': { description: Validation Error }
+
+  /admin/certificates/{certificate}:
+    put:
+      tags: [Admin]
+      summary: Perbarui sertifikat
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: certificate
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Updated }
+    delete:
+      tags: [Admin]
+      summary: Hapus sertifikat
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: certificate
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Deleted }
+
+  /admin/skills:
+    post:
+      tags: [Admin]
+      summary: Tambah skill baru
+      security: [{ BearerAuth: [] }]
+      responses:
+        '201': { description: Created }
+
+  /admin/skills/{skill}:
+    put:
+      tags: [Admin]
+      summary: Perbarui skill
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: skill
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Updated }
+    delete:
+      tags: [Admin]
+      summary: Hapus skill
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - name: skill
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Deleted }
+
+  /admin/profile:
+    put:
+      tags: [Admin]
+      summary: Perbarui profil & pengaturan publik
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Updated }
+
+  /admin/profile/sync-github:
+    post:
+      tags: [Admin]
+      summary: Trigger sinkronisasi kontribusi GitHub ke tabel github_contributions
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Synced }
+        '422': { description: GitHub username not configured }
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Token
+
+  schemas:
+    ExperientInput:
+      type: object
+      required: [title, category, description, img]
+      properties:
+        title: { type: string }
+        category: { type: string }
+        description: { type: string }
+        img: { type: string }
+        weblink: { type: string, format: uri, nullable: true }
+        links:
+          type: array
+          items:
+            type: object
+            required: [url]
+            properties:
+              label: { type: string }
+              url: { type: string, format: uri }
+        tags:
+          type: array
+          items: { type: string }
+
+    Experient:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        category: { type: string }
+        category_slug: { type: string, nullable: true }
+        description: { type: string }
+        img: { type: string }
+        weblink: { type: string, nullable: true }
+        links: { type: array, items: { type: object } }
+        all_links: { type: array, items: { type: object } }
+        tags: { type: array, items: { type: string } }
+        layout_data: { type: array, items: { type: object } }
+        created_at: { type: string, format: date-time, nullable: true }
+        updated_at: { type: string, format: date-time, nullable: true }
+
+    Profile:
+      type: object
+      properties:
+        name: { type: string }
+        headline: { type: string }
+        bio: { type: string, nullable: true }
+        is_available: { type: boolean }
+        availability_text: { type: string }
+        photo: { type: string, nullable: true }
+        github_username: { type: string, nullable: true }
+        github_url: { type: string, nullable: true }
+        linkedin_url: { type: string, nullable: true }
+        email: { type: string, nullable: true }
+        cv_url: { type: string, nullable: true }
+        github_synced_at: { type: string, format: date-time, nullable: true }
+        github_contributions: { type: object, nullable: true }
+
+    ErrorResponse:
+      type: object
+      properties:
+        message: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }

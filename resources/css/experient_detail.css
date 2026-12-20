@@ -1,0 +1,120 @@
+/* Experient Detail Styles */
+.detail-page-container {
+    padding: 80px 40px;
+    background: #fff;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+.detail-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.detail-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.detail-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.detail-tag {
+    font-size: 10px;
+    background: #000;
+    color: #fff;
+    padding: 5px 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.detail-hero-image {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 600px;
+    object-fit: cover;
+    margin-bottom: 60px;
+    display: block;
+}
+
+.detail-content-area {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Dynamic Grid Styles */
+.render-grid-row {
+    display: grid;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.render-grid-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.render-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    white-space: pre-wrap; /* Preserves line breaks from textarea */
+}
+
+.render-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.detail-footer {
+    max-width: 1200px;
+    margin: 80px auto 0;
+    border-top: 2px solid #000;
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f5f5;
+    color: #000;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    background: #000;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .detail-title {
+        font-size: 2.5rem;
+    }
+    .detail-hero-image {
+        height: 300px;
+    }
+    .render-grid-row {
+        grid-template-columns: 1fr !important; /* Stack columns on mobile */
+    }
+}

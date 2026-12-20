@@ -1,0 +1,121 @@
+/* Container Utama */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    font-family: 'Inter', sans-serif; /* Pastikan font tegas */
+}
+
+/* Header */
+.skills-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.skills-header h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.skills-header p {
+    color: #666;
+    font-size: 0.9rem;
+    max-width: 450px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.skills-container {
+        max-width: 1100px;
+        margin: 50px auto;
+        padding: 0 20px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Grid Layout - 5 kolom agar box lebih kecil */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr); 
+        border-top: 2px solid #000;
+        border-left: 2px solid #000;
+    }
+
+    /* Box Skill */
+    .skill-card {
+        aspect-ratio: 1 / 1;
+        border-right: 2px solid #000;
+        border-bottom: 2px solid #000;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #fff;
+        transition: background 0.2s ease;
+    }
+
+    .skill-card:hover {
+        background: #f0f0f0;
+    }
+
+    /* Bagian Ikon (Tengah) */
+    .icon-area {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-area svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Bagian Progress & Nama (Bawah) */
+    .bottom-info {
+        width: 100%;
+    }
+
+    .label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 8px;
+    }
+
+    .skill-title {
+        font-size: 14px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+    }
+
+    .percentage-text {
+        font-size: 10px;
+        font-weight: 700;
+        color: #666;
+    }
+
+    /* Bar Progres */
+    .bar-container {
+        width: 100%;
+        height: 6px; /* Ketebalan bar */
+        background: #e0e0e0; /* Warna dasar bar */
+        position: relative;
+    }
+
+    .bar-fill {
+        height: 100%;
+        background: #000; /* Warna progres hitam */
+    }
+
+    /* Responsif untuk HP */
+    @media (max-width: 900px) {
+        .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+        .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
